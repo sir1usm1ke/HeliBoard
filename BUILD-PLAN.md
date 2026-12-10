@@ -38,3 +38,6 @@ A functioning keyboard that is basically minimal and essential, with voice-to-te
 
 ## Voice: hands-free by design (Michael's spec, Dec 10, m227 + m228)
 The keyboard never stops listening on a silence-timeout and never requires a touch to stop. Michael may be working with his hands and unable to touch the phone at all, so capture AND stopping are both hands-free: it keeps listening through pauses so he can finish his sentence, and it ends on a spoken command (for example "stop listening") rather than a tap. A tap on the mic key stays as an optional secondary stop. An idle cap remains available but is user-set, generous, default off. FUTO Voice Input's current silence cutoff is exactly the behavior to replace.
+
+### Voice: confirmed priority + capture-loss protection (Michael, Dec 10, m229)
+Ending dictation by voice is the PRIMARY stop (confirmed: "end it with my voice, that's best"). Michael's core fear: looking down at the phone and finding it missed everything he said. So the build carries a capture-loss rule: if capture ever ends on its own (idle cap, battery, interruption), it must say so IMMEDIATELY, on-screen line plus a chime, and keep/buffer what it heard for review. Nothing Michael said ever silently vanishes. Silence never eats his words.

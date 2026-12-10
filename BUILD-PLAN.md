@@ -14,11 +14,11 @@ A functioning keyboard that is basically minimal and essential, with voice-to-te
 - Licences: FUTO Voice Input app = Source First v1.0 (use and modification non-commercial). FUTO Keyboard licence (Jul 2024) = use any purpose, modification/redistribution non-commercial. HeliBoard itself is GPL.
 - Build tasks: mic key on the main keyboard layout (not only the toolbar), punctuation and capitalization handling after dictation, and later optionally bundling an offline Whisper model into the app directly.
 
-## Gboard word migration
-- Gboard's own export: Gboard settings → Dictionary → Personal dictionary → pick the language → three-dot menu → Export (creates a ZIP). Import restores it (on Gboard).
-- Caveat: auto-learned words (typing history) do NOT export; Google removed learned-word sync.
-- To test on Michael's phone: the Android system personal dictionary (Settings → System → Languages & input). HeliBoard reads the system dictionary; if Gboard has been writing there, words carry over with no export at all. Verify first.
-- If needed: convert Gboard's ZIP into HeliBoard's user-dictionary format with a small script in this repo.
+## Gboard word migration (VERIFIED Dec 10 ~5:20 AM: the system-dictionary shortcut does NOT work)
+- Why nothing copied: Gboard keeps its dictionary in its own private storage and does NOT write to Android's system personal dictionary (HeliBoard wiki FAQ, issue #500: "Gboard uses its own dictionary instead of the system's personal dictionary"). HeliBoard reads the system personal dictionary, but Gboard never puts words there. Gboard's design, not a HeliBoard bug.
+- Working route: (1) Gboard settings -> Dictionary -> Personal dictionary -> three dots -> Export (ZIP). (2) Convert the ZIP into a clean word list, one word per line, no weights or noise (UDM imports each line as a plain string; weighted lines like "word::100" land as literal strings, per issue #500). A small script in this repo can do the conversion. (3) Install User Dictionary Manager (UDM) and import the list into Android's system personal dictionary. (4) HeliBoard reads the system dictionary; UDM can be uninstalled after the import.
+- New words going forward: add them in HeliBoard -> Text correction -> Personal dictionary (it manages the same system dictionary), or enable HeliBoard's option to add words automatically as you type.
+- Reference: the r/HeliBoard "Importing Personal Gboard Dictionary (incl. Shortcuts)" thread uses the same strip-and-inject approach.
 
 ## Milestones
 1. Track 1 (tonight): install HeliBoard + FUTO Voice Input on the phone; enable the Voice input key in HeliBoard's toolbar; load libjni_latinimegoogle.so for gesture/swipe typing.

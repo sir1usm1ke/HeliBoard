@@ -41,3 +41,9 @@ The keyboard never stops listening on a silence-timeout and never requires a tou
 
 ### Voice: confirmed priority + capture-loss protection (Michael, Dec 10, m229)
 Ending dictation by voice is the PRIMARY stop (confirmed: "end it with my voice, that's best"). Michael's core fear: looking down at the phone and finding it missed everything he said. So the build carries a capture-loss rule: if capture ever ends on its own (idle cap, battery, interruption), it must say so IMMEDIATELY, on-screen line plus a chime, and keep/buffer what it heard for review. Nothing Michael said ever silently vanishes. Silence never eats his words.
+
+## Dictionary: learn-as-you-go only (Michael's spec, Dec 10, m230)
+No manual word seeding and no import tools: HeliBoard (now) and their own keyboard (build target) learn words from usage from day one, which HeliBoard already does. The 16 saved Gboard words stay in gboard-words.txt on standby only.
+
+## Spacebar: hard to miss (Michael's spec, Dec 10, m230)
+The spacebar gets generous real estate and buffer room, wide enough and separated enough that a stray tap lands on SPACE instead of an adjacent letter (N and its neighbours), the misfire Michael hits on every keyboard he has used.

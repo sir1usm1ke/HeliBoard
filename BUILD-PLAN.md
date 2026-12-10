@@ -36,5 +36,5 @@ A functioning keyboard that is basically minimal and essential, with voice-to-te
 - HeliBoard vs FUTO Keyboard comparison (read Aug 2026): https://bestappsforandroid.com/heliboard-vs-futo-keyboard/
 - Gboard dictionary export/import: https://www.androidpolice.com/gboard-personal-dictionary-add-edit-words/
 
-## Voice: it never stops listening on its own (Michael's spec, Dec 10, m227)
-The keyboard keeps listening until the USER stops it, so he can finish his sentence. No silence-timeout that ends capture while he is mid-thought (FUTO Voice Input's current cutoff is exactly the behavior to replace). Stop is always his action: tap the mic key or a stop control. Optional idle cap the user can set, generous by default, off by preference.
+## Voice: hands-free by design (Michael's spec, Dec 10, m227 + m228)
+The keyboard never stops listening on a silence-timeout and never requires a touch to stop. Michael may be working with his hands and unable to touch the phone at all, so capture AND stopping are both hands-free: it keeps listening through pauses so he can finish his sentence, and it ends on a spoken command (for example "stop listening") rather than a tap. A tap on the mic key stays as an optional secondary stop. An idle cap remains available but is user-set, generous, default off. FUTO Voice Input's current silence cutoff is exactly the behavior to replace.

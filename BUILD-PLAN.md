@@ -47,3 +47,12 @@ No manual word seeding and no import tools: HeliBoard (now) and their own keyboa
 
 ## Spacebar: hard to miss (Michael's spec, Dec 10, m230)
 The spacebar gets generous real estate and buffer room, wide enough and separated enough that a stray tap lands on SPACE instead of an adjacent letter (N and its neighbours), the misfire Michael hits on every keyboard he has used.
+
+## Voice accuracy findings (Dec 12, 2026)
+- Reality check: HeliBoard has no voice engine of its own. Its mic key hands dictation to FUTO Voice Input, so every accuracy gain lives on the FUTO side. FUTO's development focus has shifted to their own keyboard app; the standalone Voice Input app stays supported, so HeliBoard compatibility holds, but big voice improvements now land on their app first.
+- Michael's week-one verdict (Dec 12): FUTO voice far behind Gboard day-to-day; he is back on Gboard for daily use, HeliBoard stays the workbench.
+- Levers inside FUTO Voice Input (models page: https://keyboard.futo.tech/voice-input-models):
+  - English models: English-39 (default), English-74 (balance), English-244 (most accurate, more demanding). Try English-74 first; 244 trades speed for accuracy.
+  - asr4all streaming English models shipped in the Oct 30, 2026 release (default asr4all medium); streaming means text appears as you talk.
+  - Advanced setting "streaming tier": higher tier = more accuracy, more delay (applies to asr4all, Parakeet Unified, Nemotron).
+- Why the gap won't fully close offline: Gboard runs Google's cloud-sized models. The project's real lever is roadmap item 6, bundling a tuned offline model in our own build, plus FUTO model updates as they land.

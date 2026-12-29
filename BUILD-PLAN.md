@@ -56,3 +56,26 @@ The spacebar gets generous real estate and buffer room, wide enough and separate
   - asr4all streaming English models shipped in the Oct 30, 2026 release (default asr4all medium); streaming means text appears as you talk.
   - Advanced setting "streaming tier": higher tier = more accuracy, more delay (applies to asr4all, Parakeet Unified, Nemotron).
 - Why the gap won't fully close offline: Gboard runs Google's cloud-sized models. The project's real lever is roadmap item 6, bundling a tuned offline model in our own build, plus FUTO model updates as they land.
+
+## Voice engine: TinyASR is the primary candidate (Dec 29, 2026)
+
+Telegram open-sourced TinyASR on Dec 17, 2026 (Hugging Face: TelegramMessenger/TinyASR, code: github.com/dkaraush/tinyasr). This changes the Dec 12 verdict: voice accuracy is no longer stuck with FUTO.
+
+**Why it fits this build**
+- English pack 31.9 MiB; FLEURS WER 7.8 vs Google ML Kit 11.6 and Apple Speech 7.4. It beats Google's on-device engine outright and roughly ties Apple, on a download half the size of the old voice model situation.
+- Streaming mode with live partials, plus a second pass over finished audio; end-of-turn detection and Silero VAD are built in (no separate engine call).
+- Pure C API (libtinyasr.a) built from Rust; SIMD for ARM; ~39x realtime on a comparable Galaxy.
+- License: GPL-3.0-or-later. HeliBoard is Apache-2.0, which folds into GPLv3, so the shipped fork becomes GPL-3.0 overall. Fine for this repo; noted so it is on the record.
+
+**Integration path (verified Dec 29)**
+Telegram's own Android app carries the working reference implementation, GPL-licensed like TinyASR:
+- `TMessagesProj/jni/tinyasr_jni.c` (~14 KB): the complete JNI lifecycle we need (nativeLoad, nativeLangs, nativeSessionNew, nativeSessionPush, nativeSessionFinish, nativeSessionFree), already written against the C API.
+- `TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationAsr.java` (~90 KB): model download (gzipped packs), versioned model management, session handling, paragraph model (tinypar), 16 kHz mono float capture conventions, live dictation flow.
+- Copy stored locally at /workspace/tinyasr/tg-ref/ for the port.
+
+**Build steps, in order**
+1. Cross-compile libtinyasr.a for Android: cargo build --release --features c-api targeting aarch64-linux-android (NDK), armv7 as secondary.
+2. Port tinyasr_jni.c into the fork's jni/ tree, renaming the Java class to fit HeliBoard's package layout.
+3. Wire HeliBoard's mic button to the session loop: stream partials into the field, keep the hands-free spec (no touch stop, spoken "stop listening" matched on the final text, capture-loss buffer per the spec above).
+4. Ship the English pack (en-es-it-pt or the pure English pack as available) bundled or first-run-download, per download-size budget.
+5. FUTO Voice Input stays as the fallback engine and as the A/B baseline for accuracy testing.
